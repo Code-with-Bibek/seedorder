@@ -1,0 +1,4 @@
+[
+  {"id": 101, "user_id": 2, "status": "placed", "total": 499.50},
+  {"id": 102, "user_id": 1, "status": "shipped", "total": 120}
+]
