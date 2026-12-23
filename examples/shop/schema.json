@@ -1,0 +1,42 @@
+{
+  "name": "shop demo seed",
+  "tables": {
+    "users": {
+      "file": "data/users.csv",
+      "primary_key": ["id"],
+      "columns": {
+        "id": {"type": "int", "required": true},
+        "email": {"type": "string", "required": true, "unique": true},
+        "plan": {"type": "string", "enum": ["free", "pro"]}
+      }
+    },
+    "employees": {
+      "file": "data/employees.csv",
+      "primary_key": ["id"],
+      "columns": {
+        "id": {"type": "int", "required": true},
+        "name": {"type": "string", "required": true},
+        "manager_id": {"type": "int"}
+      },
+      "foreign_keys": [
+        {"columns": ["manager_id"],
+         "references": {"table": "employees", "columns": ["id"]}}
+      ]
+    },
+    "orders": {
+      "file": "data/orders.json",
+      "primary_key": ["id"],
+      "columns": {
+        "id": {"type": "int", "required": true},
+        "user_id": {"type": "int", "required": true},
+        "status": {"type": "string", "enum": ["placed", "shipped", "cancelled"]},
+        "total": {"type": "number"}
+      },
+      "foreign_keys": [
+        {"columns": ["user_id"],
+         "references": {"table": "users", "columns": ["id"]},
+         "nullable": false}
+      ]
+    }
+  }
+}
